@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CameraFool — The Future of Reflection Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="site-header">
+    <div class="brand">
+      <h1>CameraFool</h1>
+      <p class="tag">The Future of Reflection Technology (very serious)</p>
+    </div>
+  </header>
+
+  <main class="center">
+    <section class="card intro">
+      <h2>Open your premium web mirror</h2>
+      <p class="lead">Why open your camera when you can open a whole website first?</p>
+
+      <label for="deviceSelect" class="label">Choose your preferred mirror device</label>
+      <select id="deviceSelect" aria-label="Choose device">
+      </select>
+
+      <div class="actions">
+        <button id="openBtn" class="btn primary">Open Mirror</button>
+        <button id="demoBtn" class="btn ghost">Try Demo Mode</button>
+      </div>
+
+      <p class="tiny">Includes: iPhone 17 Pro Max Ultra Hyper Edition, Nokia 3310 (maybe), Potato Cam 0.3MP, NASA Satellite Zoom Lens</p>
+    </section>
+  </main>
+
+  <!-- Permission Modal (fake) -->
+  <div class="modal" id="permissionModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Allow CameraFool to access your face?</h3>
+      <p>We need to ensure the reflection is premium and legally cleared.</p>
+      <div class="modal-actions">
+        <button id="allowBtn" class="btn primary">Allow</button>
+        <button id="defAllowBtn" class="btn primary">Definitely Allow</button>
+        <button id="denyBtn" class="btn ghost">Deny (fun)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dramatic Loading Overlay -->
+  <div id="loadingOverlay" class="overlay hidden" aria-hidden="true">
+    <div class="loader-card">
+      <div id="loaderText">Initializing reflection engine…</div>
+      <div class="progress"><div id="fakeProgress" style="width:6%"></div></div>
+      <div class="loader-sub">Please stand perfectly still. This is a premium experience.</div>
+    </div>
+  </div>
+
+  <!-- Mirror Modal -->
+  <div id="mirrorModal" class="mirror-modal hidden" aria-hidden="true">
+    <div class="mirror-topbar">
+      <div class="mirror-info">
+        <strong id="selectedDevice">iPhone 17 Pro Max Ultra Hyper Edition</strong>
+        <span class="mirror-badge" id="mirrorModeLabel">Mirror Mode: ON</span>
+      </div>
+      <div class="mirror-controls">
+        <button id="closeMirror" class="btn ghost">Close</button>
+        <button id="specsToggle" class="btn ghost">Specs</button>
+      </div>
+    </div>
+
+    <div class="mirror-stage">
+      <div class="video-wrap">
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="photoCanvas"></canvas>
+        <div id="flash" class="flash hidden"></div>
+        <div id="specsOverlay" class="specs hidden">
+          <div>Resolution: 128K UHD</div>
+          <div>FPS: 1000</div>
+          <div>Lens: Quantum Glass</div>
+          <div>AI Level: Sentient</div>
+          <div>Device: <span id="specDevice">Unknown</span></div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-section">
+          <button id="mirrorToggle" class="btn">Mirror: On</button>
+          <button id="aiEnhanceBtn" class="btn">Enhance Reflection with AI</button>
+          <button id="captureBtn" class="btn primary">Capture Photo</button>
+          <button id="shutterBtn" class="btn">Shutter Sound</button>
+        </div>
+
+        <div class="panel-section">
+          <label class="label">Ultra Zoom</label>
+          <input id="zoomRange" type="range" min="1" max="10" step="0.01" value="1">
+        </div>
+
+        <div class="panel-section">
+          <label class="label">Confidence Filter</label>
+          <label class="switch"><input id="confidenceToggle" type="checkbox"><span>Confidence</span></label>
+          <div id="confidenceLabel" class="tiny muted">Toggle for a mood boost</div>
+        </div>
+
+        <div class="panel-section">
+          <label class="label">Pro Mode</label>
+          <label class="switch"><input id="proToggle" type="checkbox"><span>Pro</span></label>
+          <div id="proPanel" class="pro-panel hidden">
+            <label class="label tiny">Brightness</label>
+            <input id="brightnessRange" type="range" min="0.2" max="2" step="0.01" value="1">
+            <label class="label tiny">Contrast (not functional)</label>
+            <input id="contrastRange" type="range" min="0" max="2" step="0.01" value="1">
+            <label class="label tiny">Confidence (purely decorative)</label>
+            <input id="confidenceRange" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+
+        <div class="panel-section small">
+          <button id="mirrorTypesBtn" class="btn">Mirror Types</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mirror-footer">
+      <div class="left">Status: <span id="statusText">Idle</span></div>
+      <div class="right">Zoom: <span id="zoomVal">1x</span></div>
+    </div>
+  </div>
+
+  <!-- Mirror Types Modal -->
+  <div id="mirrorTypesModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Choose a Mirror Type</h3>
+      <ul class="mirror-list">
+        <li><button class="mirror-type">Bathroom Mirror</button></li>
+        <li><button class="mirror-type">Car Mirror</button></li>
+        <li><button class="mirror-type">Elevator Mirror</button></li>
+        <li><button class="mirror-type">Haunted Mirror</button></li>
+      </ul>
+      <div class="modal-actions"><button id="closeMirrorTypes" class="btn primary">Done</button></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">Photo saved successfully!</div>
+
+  <!-- Hidden native camera trigger (used to open device camera on mobile) -->
+  <input type="file" id="nativeFileInput" accept="image/*" capture="user" style="display:none" aria-hidden="true">
+
+  <!-- No Camera Modal (error) -->
+  <div class="modal" id="noCameraModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>No Camera Detected</h3>
+      <p>We couldn't find a camera on this device. Use a device with a camera to open the native camera.</p>
+      <div class="modal-actions">
+        <button id="noCamClose" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
